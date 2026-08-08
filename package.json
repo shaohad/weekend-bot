@@ -1,0 +1,13 @@
+{
+  "name": "weekend-family-bot",
+  "version": "1.0.0",
+  "description": "בוט שבועי שמייצר רעיונות לפעילויות סופש למשפחה ושולח בוואטסאפ",
+  "type": "module",
+  "main": "send-weekend-update.js",
+  "scripts": {
+    "start": "node send-weekend-update.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
