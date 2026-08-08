@@ -1,0 +1,31 @@
+name: Weekly Family Weekend Update
+
+on:
+  schedule:
+    - cron: '0 6 * * 4'
+  workflow_dispatch: {}
+
+jobs:
+  send-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run weekend bot
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}
+          RECIPIENT_PHONE_NUMBER: ${{ secrets.RECIPIENT_PHONE_NUMBER }}
+          KIDS_AGES: '5 ו-8'
+          FAMILY_LOCATION: 'מרכז הארץ, אזור תל אביב'
+        run: npm start
